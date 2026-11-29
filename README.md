@@ -32,16 +32,15 @@ files in `vmsport/`.
 
 | | IA64 (OpenVMS V8.4-2L3, VSI C 7.4) | x86-64 (OpenVMS E9.2-4, VSI C 7.7) | Alpha (OpenVMS V8.4-2L2, VSI C 7.4) | VAX (OpenVMS V7.3, Compaq C 6.4) |
 |---|---|---|---|---|
-| zlib version of the newest kit | 1.3.2 (1.4 to follow) | **1.4** | **1.4** | 1.3.2 (1.4 to follow) |
-| Builds with upstream's `make_vms.com` | yes (1.3.2) | yes | yes | yes (1.3.2; patches 0004-0005) |
-| Smoke test (zlib's `example` self-test, `minigzip` round trip) | 2/2 (1.3.2) | 2/2 | 2/2 | 2/2 (1.3.2) |
+| zlib version of the newest kit | **1.4** | **1.4** | **1.4** | 1.3.2 (1.4 to follow) |
+| Builds with upstream's `make_vms.com` | yes | yes | yes | yes (1.3.2; patches 0004-0005) |
+| Smoke test (zlib's `example` self-test, `minigzip` round trip) | 2/2 | 2/2 | 2/2 | 2/2 (1.3.2) |
 | Clang (LP64) build for programs compiled with clang (`BUILD ALL CLANG`) | n/a | builds; smoke test 2/2 | n/a | n/a |
-| PCSI kit | [v1.3.2-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.3.2-vms1): `ISSINOHO-I64VMS-ZLIB-V0103-2E1-1.PCSI` | [v1.4-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.4-vms1): `ISSINOHO-X86VMS-ZLIB-V0104-0E1-1.PCSI` | [v1.4-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.4-vms1): `ISSINOHO-AXPVMS-ZLIB-V0104-0E1-1.PCSI` | [v1.3.2-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.3.2-vms1): `ISSINOHO-VMS-ZLIB-V0103-2E1-1.PCSI` |
+| PCSI kit | [v1.4-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.4-vms1): `ISSINOHO-I64VMS-ZLIB-V0104-0E1-1.PCSI` | [v1.4-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.4-vms1): `ISSINOHO-X86VMS-ZLIB-V0104-0E1-1.PCSI` | [v1.4-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.4-vms1): `ISSINOHO-AXPVMS-ZLIB-V0104-0E1-1.PCSI` | [v1.3.2-vms1](https://github.com/issinoho/vms-zlib/releases/tag/v1.3.2-vms1): `ISSINOHO-VMS-ZLIB-V0103-2E1-1.PCSI` |
 
 zlib 1.4 fixes several memory-safety bugs, among them a `gzwrite()` buffer overflow
-(CVE-2026-85091). The x86-64 and Alpha kits are on 1.4. The IA64 and VAX kits are still
-1.3.2: the IA64 build node is unavailable for now, and the VAX is built by hand over
-Telnet/FTP. Both will move to 1.4 with the same patches.
+(CVE-2026-85091). The IA64, x86-64 and Alpha kits are on 1.4. The VAX kit is still
+1.3.2, as the VAX is built by hand over Telnet/FTP. It will move to 1.4 with the same patches.
 
 On **VAX** (no 64-bit integers and no `vsnprintf()` in its C library), file offsets are
 32-bit (`off_t`) and `gzprintf()` is a stub that returns `Z_STREAM_ERROR`; everything else
